@@ -316,3 +316,19 @@ body:not(.admin) .somente-admin {
     margin-bottom: 0.6rem;
     color: var(--tinta-suave);
 }
+
+.whatsapp {
+    display: block;
+    margin-bottom: 0.6rem;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    background: var(--laranja);
+    color: var(--tinta);
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+}
+
+.whatsapp:hover {
+    background: var(--amarelo);
+}

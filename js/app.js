@@ -5,6 +5,8 @@ const ROTULOS = {
     status: { disponivel: 'Disponível', em_tratamento: 'Em tratamento', adotado: 'Adotado' }
 };
 
+const WHATSAPP_AFADA = '5533987139813';
+
 const formFiltros = document.getElementById('filtros');
 const lista = document.getElementById('lista');
 const mensagem = document.getElementById('mensagem');
@@ -18,6 +20,20 @@ function esc(texto) {
     const div = document.createElement('div');
     div.textContent = texto ?? '';
     return div.innerHTML;
+}
+
+// Botão que abre o WhatsApp da AFADA com uma mensagem pronta sobre o animal
+function botaoWhatsapp(a) {
+    if (a.status === 'adotado') return '';
+
+    const artigo = a.sexo === 'femea' ? 'a' : 'o';
+    const disponivel = a.status === 'disponivel';
+    const mensagem = disponivel
+        ? `Olá! Tenho interesse em adotar ${artigo} ${a.nome}, que vi no site da AFADA.`
+        : `Olá! Vi ${artigo} ${a.nome} no site da AFADA e gostaria de saber como está e como posso ajudar.`;
+    const link = `https://wa.me/${WHATSAPP_AFADA}?text=${encodeURIComponent(mensagem)}`;
+
+    return `<a class="whatsapp" href="${link}" target="_blank" rel="noopener">${disponivel ? 'Quero adotar' : 'Saber mais'}</a>`;
 }
 
 async function carregar() {
@@ -50,6 +66,7 @@ function mostrar() {
                 <dt>Sexo</dt><dd>${ROTULOS.sexo[a.sexo]}</dd>
             </dl>
             <p>${esc(a.descricao)}</p>
+            ${botaoWhatsapp(a)}
             <div class="acoes somente-admin">
                 <button type="button" data-acao="editar" data-id="${a.id}">Editar</button>
                 <button type="button" data-acao="excluir" data-id="${a.id}">Excluir</button>

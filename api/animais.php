@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/conexao.php';
+require_once __DIR__ . '/../config/autorizacao.php';
 
 header('Content-Type: application/json');
 
@@ -35,6 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
 // Cadastro, alteração e exclusão (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirAdmin($pdo);
+
     $acao = $_POST['acao'] ?? '';
 
     if ($acao === 'criar') {

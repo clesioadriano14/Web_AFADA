@@ -29,3 +29,12 @@ CREATE TABLE adocoes (
     FOREIGN KEY (animal_id) REFERENCES animais(id),
     FOREIGN KEY (adotante_id) REFERENCES adotantes(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE administradores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO administradores (email) VALUES
+    ('clesioadriano14@gmail.com'),
+    ('oiselconairda1408@gmail.com');

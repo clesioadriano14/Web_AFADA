@@ -270,6 +270,49 @@ dialog label textarea {
     justify-content: flex-end;
 }
 
-body:not(.logado) .somente-logado {
+body:not(.admin) .somente-admin {
     display: none;
+}
+
+.mural {
+    margin-top: 2.5rem;
+}
+
+.mural h2 {
+    color: var(--marrom);
+}
+
+.mural form {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 560px;
+    margin-bottom: 1.2rem;
+}
+
+#listaAvisos {
+    display: grid;
+    gap: 1rem;
+}
+
+.aviso {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-left: 6px solid var(--laranja);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+}
+
+.aviso h3 {
+    margin: 0 0 0.3rem;
+    color: var(--marrom);
+}
+
+.aviso p {
+    margin: 0 0 0.6rem;
+}
+
+.aviso small {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--tinta-suave);
 }

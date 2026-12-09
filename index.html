@@ -45,11 +45,21 @@
                     <option value="adotado">Adotado</option>
                 </select>
             </form>
-            <button type="button" id="btnNovo" class="primario somente-logado">Novo animal</button>
+            <button type="button" id="btnNovo" class="primario somente-admin">Novo animal</button>
         </section>
 
         <p id="mensagem" role="status"></p>
         <section id="lista" class="grade"></section>
+
+        <section class="mural">
+            <h2>Mural de avisos</h2>
+            <form id="formAviso" class="somente-admin">
+                <input type="text" name="titulo" placeholder="Título do aviso" required>
+                <textarea name="texto" rows="3" placeholder="Escreva o aviso" required></textarea>
+                <button type="submit" class="primario">Publicar aviso</button>
+            </form>
+            <div id="listaAvisos"></div>
+        </section>
     </main>
 
     <dialog id="dialogo">

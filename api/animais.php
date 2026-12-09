@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $params[] = $_GET['status'];
     }
 
-    $sql .= " ORDER BY id DESC";
+    $sql .= " ORDER BY FIELD(status, 'disponivel', 'em_tratamento', 'adotado'), id DESC";
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);

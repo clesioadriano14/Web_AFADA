@@ -85,6 +85,8 @@ function mostrar() {
 
 function abrirFormulario(animal) {
     formAnimal.reset();
+    // O reset não limpa o campo oculto alterado por script, então o id é zerado aqui
+    formAnimal.elements.id.value = '';
     if (animal) {
         tituloForm.textContent = 'Editar animal';
         for (const campo of ['id', 'nome', 'especie', 'porte', 'sexo', 'status', 'descricao']) {
@@ -146,4 +148,4 @@ formAnimal.addEventListener('submit', async e => {
     }
 });
 
-carregar();
+carregar(); 

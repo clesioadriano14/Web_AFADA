@@ -16,6 +16,10 @@
             <h1>AFADA</h1>
             <p>Associação Família Amiga dos Animais</p>
         </div>
+        <div class="conta">
+            <span id="nomeUsuario"></span>
+            <button type="button" id="btnEntrar">Entrar com Google</button>
+        </div>
     </header>
 
     <main>
@@ -41,7 +45,7 @@
                     <option value="adotado">Adotado</option>
                 </select>
             </form>
-            <button type="button" id="btnNovo" class="primario">Novo animal</button>
+            <button type="button" id="btnNovo" class="primario somente-logado">Novo animal</button>
         </section>
 
         <p id="mensagem" role="status"></p>
@@ -94,6 +98,7 @@
         </form>
     </dialog>
 
+    <script type="module" src="js/firebase.js"></script>
     <script src="js/api.js"></script>
     <script src="js/app.js"></script>
 </body>

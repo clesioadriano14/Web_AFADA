@@ -50,7 +50,7 @@ function mostrar() {
                 <dt>Sexo</dt><dd>${ROTULOS.sexo[a.sexo]}</dd>
             </dl>
             <p>${esc(a.descricao)}</p>
-            <div class="acoes">
+            <div class="acoes somente-logado">
                 <button type="button" data-acao="editar" data-id="${a.id}">Editar</button>
                 <button type="button" data-acao="excluir" data-id="${a.id}">Excluir</button>
             </div>

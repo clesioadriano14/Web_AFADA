@@ -260,3 +260,16 @@ dialog label textarea {
         font-size: 2rem;
     }
 }
+
+.conta {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+body:not(.logado) .somente-logado {
+    display: none;
+}

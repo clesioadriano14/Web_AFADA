@@ -1,0 +1,6 @@
+# Credenciais reais do banco (use config/conexao.example.php como modelo)
+config/conexao.php
+
+# Arquivos do sistema operacional
+Thumbs.db
+.DS_Store

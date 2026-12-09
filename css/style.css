@@ -1,0 +1,262 @@
+:root {
+    --fundo: #fdf6e3;
+    --superficie: #fffdf6;
+    --tinta: #3b1a0c;
+    --tinta-suave: #7a5a44;
+    --marrom: #7a2e14;
+    --marrom-escuro: #5c200d;
+    --laranja: #e98c13;
+    --amarelo: #f3d067;
+    --borda: #e6d3a3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: var(--fundo);
+    color: var(--tinta);
+    line-height: 1.5;
+}
+
+.topo {
+    background: var(--marrom);
+    color: #fff8e1;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 10px solid var(--laranja);
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.topo h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--amarelo);
+}
+
+.topo p {
+    margin: 0.35rem 0 0;
+    font-size: 1.05rem;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.barra {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+#filtros {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--superficie);
+    color: var(--tinta);
+}
+
+#filtros input {
+    flex: 1;
+    min-width: 180px;
+}
+
+button {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--superficie);
+    color: var(--tinta);
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f8ecc8;
+}
+
+button.primario {
+    background: var(--marrom);
+    border-color: var(--marrom);
+    color: #fff8e1;
+    font-weight: 600;
+}
+
+button.primario:hover {
+    background: var(--marrom-escuro);
+}
+
+:focus-visible {
+    outline: 3px solid var(--laranja);
+    outline-offset: 2px;
+}
+
+#mensagem {
+    margin: 1.2rem 0 0;
+    color: var(--tinta-suave);
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+.cartao {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-top: 6px solid var(--laranja);
+    border-radius: 8px;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.cartao-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.cartao h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--marrom);
+}
+
+.status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.status-disponivel {
+    background: var(--amarelo);
+    color: var(--marrom-escuro);
+}
+
+.status-em_tratamento {
+    background: var(--laranja);
+    color: #3b1a0c;
+}
+
+.status-adotado {
+    background: #ead9c4;
+    color: #6b4a33;
+}
+
+.cartao dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 0.8rem;
+    margin: 0.8rem 0;
+}
+
+.cartao dt {
+    color: var(--tinta-suave);
+}
+
+.cartao dd {
+    margin: 0;
+}
+
+.cartao p {
+    margin: 0 0 1rem;
+    flex: 1;
+}
+
+.acoes {
+    display: flex;
+    gap: 0.5rem;
+}
+
+dialog {
+    border: none;
+    border-top: 8px solid var(--laranja);
+    border-radius: 8px;
+    padding: 1.5rem;
+    width: min(440px, 92vw);
+    background: var(--fundo);
+    color: var(--tinta);
+}
+
+dialog::backdrop {
+    background: rgba(59, 26, 12, 0.55);
+}
+
+dialog h2 {
+    margin: 0 0 1rem;
+    color: var(--marrom);
+}
+
+dialog label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+dialog label input,
+dialog label select,
+dialog label textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-weight: 400;
+}
+
+.acoes-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 480px) {
+    .logo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .topo h1 {
+        font-size: 2rem;
+    }
+}

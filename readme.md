@@ -52,6 +52,7 @@ O script de criação está em `database/afada.sql`.
 - Cadastro de animais
 - Consulta da lista de animais
 - Alteração e exclusão de animais
+- Foto do animal, enviada pelo PHP e guardada na pasta `uploads/`
 - Pesquisa por nome e filtros por espécie, porte e status
 - Autenticação de usuário com conta Google (Firebase Authentication)
 - Mural de avisos, publicado por administradores e lido por todos (Firestore)
@@ -75,6 +76,7 @@ O script de criação está em `database/afada.sql`.
 │   └── autorizacao.php (validação do token do Firebase)
 ├── firestore.rules   (regras de segurança do Firestore)
 ├── img/
+├── uploads/          (fotos dos animais, não versionadas)
 └── database/afada.sql
 ```
 

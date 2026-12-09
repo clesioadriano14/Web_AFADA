@@ -4,3 +4,7 @@ config/conexao.php
 # Arquivos do sistema operacional
 Thumbs.db
 .DS_Store
+
+# Fotos enviadas pelos administradores (a pasta é mantida pelo .gitkeep)
+uploads/*
+!uploads/.gitkeep

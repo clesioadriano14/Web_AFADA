@@ -22,6 +22,13 @@ function esc(texto) {
     return div.innerHTML;
 }
 
+function blocoFoto(a) {
+    if (a.foto) {
+        return `<img class="foto" src="uploads/${esc(a.foto)}" alt="Foto de ${esc(a.nome)}" loading="lazy">`;
+    }
+    return '<div class="foto sem-foto">Sem foto</div>';
+}
+
 // Botão que abre o WhatsApp da AFADA com uma mensagem pronta sobre o animal
 function botaoWhatsapp(a) {
     if (a.status === 'adotado') return '';
@@ -56,6 +63,7 @@ function mostrar() {
 
     lista.innerHTML = animais.map(a => `
         <article class="cartao">
+            ${blocoFoto(a)}
             <div class="cartao-topo">
                 <h2>${esc(a.nome)}</h2>
                 <span class="status status-${a.status}">${ROTULOS.status[a.status]}</span>
@@ -119,6 +127,13 @@ lista.addEventListener('click', async e => {
 // Salvar (cadastro ou alteração)
 formAnimal.addEventListener('submit', async e => {
     e.preventDefault();
+
+    const foto = formAnimal.elements.foto.files[0];
+    if (foto && foto.size > 2 * 1024 * 1024) {
+        alert('A foto deve ter no máximo 2 MB.');
+        return;
+    }
+
     const dados = new FormData(formAnimal);
     dados.set('acao', dados.get('id') ? 'editar' : 'criar');
 
